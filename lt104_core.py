@@ -422,7 +422,7 @@ class LT104Controller:
     #  RGB Lighting                                                         #
     # ------------------------------------------------------------------ #
 
-    def set_light(self, mode=1, r=0, g=255, b=255, brightness=4, speed=3, direction=1):
+    def set_light(self, mode=1, r=0, g=255, b=255, brightness=4, speed=3, direction=1, save=True):
         """
         Configure RGB backlight mode and colour.
 
@@ -490,10 +490,11 @@ class LT104Controller:
         time.sleep(0.020)
 
         self._send_with_ack(0x04, 0x02)   # apply
-        self._send_with_ack(0x04, 0xF0)   # save to EEPROM
+        if save:
+            self._send_with_ack(0x04, 0xF0)   # save to EEPROM
         return True
 
-    def set_side_light(self, mode=1, r=0, g=255, b=255, brightness=4, speed=3):
+    def set_side_light(self, mode=1, r=0, g=255, b=255, brightness=4, speed=3, save=True):
         """
         Configure physical left & right side edge light strips (Fn+Ins equivalent).
         Opcodes reversed from DeviceDriver.exe (0x04 0x17 lightbar config channel):
@@ -533,7 +534,8 @@ class LT104Controller:
         time.sleep(0.020)
 
         self._send_with_ack(0x04, 0x02)   # apply
-        self._send_with_ack(0x04, 0xF0)   # save to EEPROM
+        if save:
+            self._send_with_ack(0x04, 0xF0)   # save to EEPROM
         return True
 
     # ------------------------------------------------------------------ #

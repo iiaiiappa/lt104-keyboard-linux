@@ -717,15 +717,15 @@ class LT104Window(Adw.ApplicationWindow):
         pills_box.set_halign(Gtk.Align.END)
         top_row.append(pills_box)
 
-        self._pill_cable = Gtk.Label(label="🔌 USB Cable (有线)")
+        self._pill_cable = Gtk.Label(label="🔌 USB 有线")
         self._pill_cable.add_css_class("conn-pill")
         pills_box.append(self._pill_cable)
 
-        self._pill_dongle = Gtk.Label(label="📡 USB Dongle (接收器)")
+        self._pill_dongle = Gtk.Label(label="📡 2.4G 接收器")
         self._pill_dongle.add_css_class("conn-pill")
         pills_box.append(self._pill_dongle)
 
-        self._pill_bluetooth = Gtk.Label(label="📶 Bluetooth (蓝牙)")
+        self._pill_bluetooth = Gtk.Label(label="📶 蓝牙")
         self._pill_bluetooth.add_css_class("conn-pill")
         pills_box.append(self._pill_bluetooth)
 
@@ -779,10 +779,10 @@ class LT104Window(Adw.ApplicationWindow):
 
         # 1. Cable pill
         if cable_connected:
-            self._pill_cable.set_text("🔌 USB Cable (已连接)")
+            self._pill_cable.set_text("🔌 USB 有线 (已连接)")
             self._pill_cable.add_css_class("conn-pill-active-cable")
         else:
-            self._pill_cable.set_text("🔌 USB Cable (未连接)")
+            self._pill_cable.set_text("🔌 USB 有线 (未连接)")
             self._pill_cable.add_css_class("conn-pill-inactive")
 
         # 2. Dongle pill (Accounts for 3 cases: not_plugged, plugged_unlinked, plugged_linked)
@@ -800,10 +800,10 @@ class LT104Window(Adw.ApplicationWindow):
         if bt_connected:
             batt = status.get("battery")
             batt_txt = f" · {batt}%" if batt is not None else ""
-            self._pill_bluetooth.set_text(f"📶 Bluetooth (已连接{batt_txt})")
+            self._pill_bluetooth.set_text(f"📶 蓝牙 (已连接{batt_txt})")
             self._pill_bluetooth.add_css_class("conn-pill-active-bluetooth")
         else:
-            self._pill_bluetooth.set_text("📶 Bluetooth (未连接)")
+            self._pill_bluetooth.set_text("📶 蓝牙 (未连接)")
             self._pill_bluetooth.add_css_class("conn-pill-inactive")
 
         # 4. Mode details, Header Pill, and Descriptions
